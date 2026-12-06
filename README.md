@@ -1,5 +1,7 @@
 # pdf-redaction-check
 
+[![npm](https://img.shields.io/npm/v/pdf-redaction-check)](https://www.npmjs.com/package/pdf-redaction-check)
+
 Find redactions that didn't work.
 
 ![A statement with the customer name and account number covered by black boxes, and pdf-redaction-check reporting both as still recoverable](docs/demo.png)
@@ -45,6 +47,10 @@ Exit codes: `0` passed, `1` a file reached the `--fail-on` level, `2` error. Tha
 ```
 
 ## Library
+
+```console
+$ npm install pdf-redaction-check
+```
 
 ```js
 import { readFile } from "node:fs/promises";
