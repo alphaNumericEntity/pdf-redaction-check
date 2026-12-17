@@ -1,6 +1,6 @@
 {
   "name": "pdf-redaction-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find redactions that didn't work: text under black boxes, unapplied Redact annotations, and removed text still in a PDF's earlier versions. Library and CLI.",
   "keywords": [
     "pdf",
