@@ -63,6 +63,17 @@ describe("checkRedaction on real PDFs", () => {
     expect(report.verdict).toBe("leak");
   });
 
+  it("says how many earlier versions were opened when there are more than the cap", async () => {
+    let bytes = await makePdf([{ text: "Quarterly report", x: 72, y: 700 }]);
+    for (let i = 0; i < 5; i++) bytes = await withIncrementalContentUpdate(bytes, "Quarterly report");
+    const report = await checkRedaction(bytes, { maxEarlierVersions: 3 });
+    expect(report.earlierVersions).toMatchObject({ count: 5, checked: 3, unreadable: 0, removedText: [] });
+    const text = formatReport(report);
+    expect(text).toContain("the file keeps 5 earlier saved version(s); the 3 opened had no extra text");
+    expect(text).toContain("only 3 of 5 earlier versions were opened: the first and the latest 2");
+    expect(text).not.toContain("none had extra text");
+  });
+
   it("reports a named term found in the text layer, and only on its page", async () => {
     const bytes = await makePdf([{ text: "Prepared for Jane Q Example", x: 72, y: 700 }]);
     const report = await checkRedaction(bytes, { terms: ["jane q example", "Nobody Else"] });

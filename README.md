@@ -24,7 +24,7 @@ docs/statement.pdf: LEAK: redacted content can still be recovered
 | **Unapplied Redact annotations** | A `/Redact` annotation marks an area to be removed, but nothing is removed until the redaction is applied. Until then the text underneath is intact. | leak |
 | **Earlier saved versions** | Many editors save by appending an *incremental update*, so the original bytes stay in the file. Each earlier version is opened and any text the current version no longer has is reported. | leak |
 | **Terms you name** (`--term`) | Searches the text layer and earlier versions for each term. | leak |
-| | Also searches the raw file bytes, for text that is not in the visible text layer. | warn |
+| | Also searches the raw file bytes, for text that is not in the visible text layer. Text inside compressed streams is not found this way. | warn |
 | **Metadata** | `Author` and `Keywords` in the document info, and any XMP packet. | warn |
 
 It never modifies the file and never sends it anywhere.
@@ -76,6 +76,7 @@ A clean result means none of these checks found anything, not that the file is s
 
 - **Scanned pages** have no text layer, so there is nothing to find under a box. The report says so.
 - **Boxes in other colours** (white, grey, a highlighter) are not treated as redactions.
+- **Box shapes**: a dark area covering more than 60% of a page is skipped, and touching boxes of different sizes merge into one shape that is skipped. Leave a gap between boxes, or apply the redaction properly.
 - **Text drawn as vector outlines or images** is not text to pdf.js, so it is not reported.
 - **Earlier versions**: up to 25 are opened; a file with more keeps its first and its latest 24.
 

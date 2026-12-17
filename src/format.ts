@@ -36,15 +36,21 @@ export function formatReport(report: RedactionReport, file?: string): string {
     lines.push(`  "${term}" is in an earlier saved version of this file`);
   }
   for (const term of report.termsInBytes) {
-    lines.push(`  "${term}" appears in the raw file bytes (not in the visible text)`);
+    lines.push(`  "${term}" appears in the raw file bytes (not in the text layer or an earlier version)`);
   }
-  if (report.earlierVersions.count > 0 && report.earlierVersions.removedText.length === 0) {
-    lines.push(
-      `  the file keeps ${report.earlierVersions.count} earlier saved version(s); none had extra text, but they can hold other edits`,
-    );
+  const ev = report.earlierVersions;
+  if (ev.count > 0 && ev.removedText.length === 0) {
+    const opened = ev.checked - ev.unreadable;
+    const kept = `  the file keeps ${ev.count} earlier saved version(s)`;
+    if (opened === ev.count) lines.push(`${kept}; none had extra text, but they can hold other edits`);
+    else if (opened > 0) lines.push(`${kept}; the ${opened} opened had no extra text, but they can hold other edits`);
+    else lines.push(kept);
   }
-  if (report.earlierVersions.unreadable > 0) {
-    lines.push(`  ${report.earlierVersions.unreadable} earlier version(s) could not be opened`);
+  if (ev.checked < ev.count) {
+    lines.push(`  only ${ev.checked} of ${ev.count} earlier versions were opened: the first and the latest ${ev.checked - 1}`);
+  }
+  if (ev.unreadable > 0) {
+    lines.push(`  ${ev.unreadable} earlier version(s) could not be opened`);
   }
   for (const m of report.metadata) {
     if (m.key === "Author" || m.key === "Keywords") lines.push(`  metadata ${m.key}: "${m.value}"`);
