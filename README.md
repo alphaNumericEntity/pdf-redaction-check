@@ -16,6 +16,8 @@ docs/statement.pdf: LEAK: redacted content can still be recovered
 
 [`docs/statement.pdf`](docs/statement.pdf) is the sample above, with made-up details, if you want to try it.
 
+To check a file without installing anything, use the [browser version on Hugging Face](https://huggingface.co/spaces/alphanumericentity/pdf-redaction-check). It runs the same checks with pdf.js in your browser, and the file is not uploaded.
+
 ## What it checks
 
 | Check | How | Verdict |
